@@ -2,8 +2,8 @@
   "name": "Справочник токаря",
   "short_name": "Справочник",
   "description": "Справочник по токарной обработке: таблицы резьб, калькулятор углов конусов. Работает офлайн.",
-  "start_url": "/turner-handbook/",
-  "scope": "/turner-handbook/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#1a1a1a",
@@ -45,7 +45,7 @@
       "name": "Метрические резьбы",
       "short_name": "Метрические",
       "description": "Таблица метрических резьб ISO",
-      "url": "/turner-handbook/?tab=metric",
+      "url": "./?tab=metric",
       "icons": [
         {
           "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%231a1a1a' width='96' height='96' rx='20'/><text x='48' y='65' font-size='40' fill='%2300d4ff' text-anchor='middle' font-weight='bold'>М</text></svg>",
@@ -58,7 +58,7 @@
       "name": "Калькулятор",
       "short_name": "Калькулятор",
       "description": "Калькулятор угла поворота каретки",
-      "url": "/turner-handbook/?tab=calculator",
+      "url": "./?tab=calculator",
       "icons": [
         {
           "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%231a1a1a' width='96' height='96' rx='20'/><text x='48' y='65' font-size='40' fill='%23ff6b35' text-anchor='middle' font-weight='bold'>∑</text></svg>",
