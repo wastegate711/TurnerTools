@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тесты базы данных — Справочник токаря</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 0 auto; padding: 20px; background: #f5f5f5; color: #222; }
+    h1 { font-size: 1.5rem; }
+    #summary, .test { background: #fff; padding: 12px 16px; margin: 10px 0; border-radius: 6px; }
+    .passed { color: #16803c; }
+    .failed { color: #c62828; }
+    .details { color: #555; font-family: monospace; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Тесты загрузки справочных данных</h1>
+  <p>Проверяются загрузка JSON, резервные данные и стандартные конусности.</p>
+  <div id="summary">Выполняются тесты…</div>
+  <div id="results"></div>
+
+  <script src="../js/db.js"></script>
+  <script>
+    (async function runDatabaseTests() {
+      const results = [];
+      const addResult = (name, passed, details = '') => results.push({ name, passed, details });
+      const assert = (condition, message) => {
+        if (!condition) throw new Error(message);
+      };
+
+      const originalFetch = window.fetch.bind(window);
+      const jsonDatabase = new Database();
+
+      // Страница находится в /tests/, поэтому перенаправляем относительные
+      // пути data/... к корню приложения, как при запуске index.html.
+      window.fetch = (input, options) => {
+        const url = new URL(input, new URL('../', window.location.href));
+        return originalFetch(url, options);
+      };
+
+      try {
+        await jsonDatabase.initialize();
+        const expectedCounts = { metric: 31, british: 32, american: 40, tapered: 24 };
+        for (const [table, expected] of Object.entries(expectedCounts)) {
+          const actual = jsonDatabase.getTableData(table).length;
+          assert(actual === expected, table + ': ожидалось ' + expected + ', получено ' + actual);
+          addResult('JSON: ' + table + ' — ' + expected + ' записей', true);
+        }
+        assert(jsonDatabase.getTableData('standardTapers').length === 8, 'Стандартные конусности не загружены');
+        addResult('Встроенная таблица standardTapers доступна', true);
+        assert(jsonDatabase.search('american', '#0-80').length === 1, 'Поиск не находит запись из JSON');
+        addResult('Поиск работает по загруженным JSON-данным', true);
+      } catch (error) {
+        addResult('Загрузка JSON', false, error.message);
+      } finally {
+        window.fetch = originalFetch;
+      }
+
+      const fallbackDatabase = new Database();
+      window.fetch = async () => { throw new Error('Имитированная сетевая ошибка'); };
+      try {
+        await fallbackDatabase.initialize();
+        const fallbackCounts = { metric: 16, british: 12, american: 12, tapered: 11 };
+        for (const [table, expected] of Object.entries(fallbackCounts)) {
+          assert(fallbackDatabase.getTableData(table).length === expected,
+            table + ': резервный набор не загружен');
+        }
+        assert(fallbackDatabase.getTableData('standardTapers').length === 8,
+          'Резервная таблица стандартных конусностей отсутствует');
+        addResult('Резервные встроенные данные работают при сетевой ошибке', true);
+      } catch (error) {
+        addResult('Резервные данные при сетевой ошибке', false, error.message);
+      } finally {
+        window.fetch = originalFetch;
+      }
+
+      const invalidDatabase = new Database();
+      window.fetch = async () => ({
+        ok: true,
+        status: 200,
+        json: async () => ({ invalid: true })
+      });
+      try {
+        await invalidDatabase.initialize();
+        assert(invalidDatabase.getTableData('metric').length === 16,
+          'Некорректный JSON перезаписал резервные данные');
+        addResult('Некорректный формат JSON не ломает резервные данные', true);
+      } catch (error) {
+        addResult('Обработка некорректного JSON', false, error.message);
+      } finally {
+        window.fetch = originalFetch;
+      }
+
+      const passed = results.filter(result => result.passed).length;
+      const failed = results.length - passed;
+      document.getElementById('summary').textContent =
+        'Результат: ' + passed + ' успешно, ' + failed + ' ошибок.';
+      document.getElementById('summary').className = failed ? 'failed' : 'passed';
+
+      document.getElementById('results').innerHTML = results.map(result =>
+        '<div class="test ' + (result.passed ? 'passed' : 'failed') + '">' +
+        (result.passed ? '✓ ' : '✗ ') + result.name +
+        (result.details ? '<div class="details">' + result.details + '</div>' : '') +
+        '</div>'
+      ).join('');
+    })();
+  </script>
+</body>
+</html>
