@@ -2,7 +2,7 @@
    SERVICE WORKER - ОФЛАЙН КЭШИРОВАНИЕ
    ==================================== */
 
-const CACHE_VERSION = 'turner-v2';
+const CACHE_VERSION = 'turner-v3';
 
 // Используем URL относительно scope Service Worker.
 // Это важно для GitHub Pages, где проект размещается в /TurnerTools/, а не в корне домена.
@@ -14,6 +14,10 @@ const ASSETS_TO_CACHE = [
   'js/calculator.js',
   'js/ui.js',
   'js/app.js',
+  'data/metric.json',
+  'data/british.json',
+  'data/american.json',
+  'data/tapered.json',
   'manifest.json'
 ].map((path) => new URL(path, self.registration.scope).href);
 

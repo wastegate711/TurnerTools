@@ -23,17 +23,16 @@ class Database {
    */
   async initialize() {
     try {
-      // Попытка загрузить данные из JSON (для реальной версии)
-      // await this.loadFromFiles();
-
-      // Если JSON нет, используем встроенные данные
+      // Сначала загружаем встроенные данные: они останутся резервными,
+      // если один из JSON-файлов недоступен или содержит ошибку.
       this.loadDefaultData();
+      await this.loadFromFiles();
+
       this.initialized = true;
       console.log('[DB] База данных инициализирована');
       return true;
     } catch (error) {
       console.error('[DB] Ошибка инициализации:', error);
-      this.loadDefaultData();
       return false;
     }
   }
@@ -52,11 +51,20 @@ class Database {
     for (const [key, filePath] of Object.entries(files)) {
       try {
         const response = await fetch(filePath);
-        if (response.ok) {
-          this.data[key] = await response.json();
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
+
+        const jsonData = await response.json();
+        if (!Array.isArray(jsonData) || jsonData.length === 0) {
+          throw new Error('Ожидался непустой JSON-массив');
+        }
+
+        this.data[key] = jsonData;
+        console.log(`[DB] Загружено записей (${key}): ${jsonData.length}`);
       } catch (error) {
-        console.warn(`[DB] Не удалось загрузить ${filePath}:`, error);
+        // Не затираем встроенный набор: он уже загружен как резервный.
+        console.warn(`[DB] Используются встроенные данные для ${key}. Файл ${filePath} недоступен или некорректен:`, error);
       }
     }
   }
