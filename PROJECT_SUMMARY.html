@@ -1,446 +1,91 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎯 Справочник Токаря — GITFLOW v1.0.0</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: #333;
-            line-height: 1.6;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        header {
-            text-align: center;
-            color: white;
-            margin-bottom: 30px;
-            animation: slideDown 0.6s ease;
-        }
-
-        h1 {
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .subtitle {
-            font-size: 1.1em;
-            opacity: 0.95;
-        }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            animation: slideUp 0.6s ease;
-        }
-
-        .card:nth-child(2) { animation-delay: 0.1s; }
-        .card:nth-child(3) { animation-delay: 0.2s; }
-        .card:nth-child(4) { animation-delay: 0.3s; }
-
-        .card h2 {
-            color: #2a5298;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #2a5298;
-            font-size: 1.5em;
-        }
-
-        .section {
-            margin-bottom: 20px;
-        }
-
-        .section h3 {
-            color: #2a5298;
-            margin: 15px 0 8px 0;
-            font-size: 1.1em;
-        }
-
-        .checklist {
-            list-style: none;
-            margin: 10px 0;
-        }
-
-        .checklist li {
-            padding: 8px 0;
-            padding-left: 30px;
-            position: relative;
-        }
-
-        .checklist li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #27ae60;
-            font-weight: bold;
-            font-size: 1.2em;
-        }
-
-        .command {
-            background: #f5f5f5;
-            border-left: 4px solid #2a5298;
-            padding: 12px;
-            margin: 10px 0;
-            font-family: 'Courier New', monospace;
-            overflow-x: auto;
-            border-radius: 4px;
-        }
-
-        .label {
-            display: inline-block;
-            background: #2a5298;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            margin-right: 10px;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        .label.feature { background: #27ae60; }
-        .label.bugfix { background: #e74c3c; }
-        .label.release { background: #f39c12; }
-        .label.hotfix { background: #c0392b; }
-
-        .link-button {
-            display: inline-block;
-            background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 6px;
-            text-decoration: none;
-            margin: 10px 10px 10px 0;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            font-weight: bold;
-        }
-
-        .link-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(42, 82, 152, 0.4);
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 15px 0;
-        }
-
-        .stat-box {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 2em;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            font-size: 0.9em;
-            opacity: 0.9;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-        }
-
-        .table th {
-            background: #2a5298;
-            color: white;
-            padding: 12px;
-            text-align: left;
-        }
-
-        .table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .table tr:hover {
-            background: #f9f9f9;
-        }
-
-        .footer {
-            text-align: center;
-            color: white;
-            padding: 20px;
-            font-size: 0.9em;
-        }
-
-        .success-badge {
-            display: inline-block;
-            background: #27ae60;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 20px;
-            margin: 5px 0;
-            font-weight: bold;
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 1.8em; }
-            .stats { grid-template-columns: 1fr; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Актуальная сводка проекта TurnerTools — Справочник токаря.">
+  <title>TurnerTools — сводка проекта</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 900px; margin: 0 auto; padding: 24px; line-height: 1.6; }
+    header { padding: 24px 0; border-bottom: 1px solid #8886; }
+    h1 { margin-bottom: .25rem; }
+    h2 { margin-top: 2rem; }
+    .muted { opacity: .75; }
+    .links, .features { display: grid; gap: 10px; }
+    a { overflow-wrap: anywhere; }
+    code { padding: .1em .35em; border-radius: 4px; background: #8882; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #8886; }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🎯 Справочник Токаря</h1>
-            <p class="subtitle">PWA приложение v1.0.0 | GitFlow | Production Ready</p>
-            <div style="margin-top: 15px;">
-                <span class="success-badge">✅ Готов к использованию</span>
-                <span class="success-badge">✅ GitHub Synced</span>
-                <span class="success-badge">✅ 126+ резьб</span>
-            </div>
-        </header>
+  <header>
+    <h1>Справочник токаря — TurnerTools</h1>
+    <p class="muted">Актуальная сводка проекта</p>
+    <p><a href="https://wastegate711.github.io/TurnerTools/">Открыть приложение</a></p>
+  </header>
 
-        <div class="card">
-            <h2>📊 Статистика проекта</h2>
-            <div class="stats">
-                <div class="stat-box">
-                    <div class="stat-value">24</div>
-                    <div class="stat-label">Файлов</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value">11</div>
-                    <div class="stat-label">Коммитов</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value">126+</div>
-                    <div class="stat-label">Резьб</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value">4</div>
-                    <div class="stat-label">Таблиц</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value">15+</div>
-                    <div class="stat-label">Тестов</div>
-                </div>
-                <div class="stat-box">
-                    <div class="stat-value">1.0.0</div>
-                    <div class="stat-label">Версия</div>
-                </div>
-            </div>
-        </div>
+  <main>
+    <section>
+      <h2>Назначение</h2>
+      <p>TurnerTools — статическое PWA-приложение для просмотра справочных таблиц резьб и расчёта угла поворота верхней каретки токарного станка. Используются HTML, CSS и vanilla JavaScript без обязательной сборки.</p>
+    </section>
 
-        <div class="card">
-            <h2>🌍 GitHub Репозиторий</h2>
-            <div class="section">
-                <p><strong>URL:</strong> https://github.com/wastegate711/TurnerTools.git</p>
-                <a href="https://github.com/wastegate711/TurnerTools" class="link-button">Открыть на GitHub</a>
-            </div>
+    <section>
+      <h2>Возможности</h2>
+      <ul class="features">
+        <li>Метрические резьбы — <strong>31</strong> запись в JSON.</li>
+        <li>Британские резьбы — <strong>32</strong> записи в JSON.</li>
+        <li>Американские резьбы — <strong>40</strong> записей в JSON.</li>
+        <li>Конические резьбы — <strong>24</strong> записи в JSON.</li>
+        <li>Поиск по справочным таблицам.</li>
+        <li>Калькулятор угла поворота верхней каретки.</li>
+        <li>Стандартные конусности (встроенная таблица).</li>
+        <li>PWA-манифест и Service Worker для кэширования ресурсов.</li>
+      </ul>
+      <p class="muted">Четыре JSON-таблицы содержат 127 записей. Встроенные наборы в базе данных служат резервом на случай недоступности или некорректности JSON.</p>
+    </section>
 
-            <div class="section">
-                <h3>🌳 Ветки (GitFlow)</h3>
-                <table class="table">
-                    <tr>
-                        <th>Ветка</th>
-                        <th>Статус</th>
-                        <th>Описание</th>
-                    </tr>
-                    <tr>
-                        <td><strong>main</strong></td>
-                        <td><span class="label">production</span></td>
-                        <td>Стабильная версия (v1.0.0)</td>
-                    </tr>
-                    <tr>
-                        <td><strong>develop</strong></td>
-                        <td><span class="label feature">active</span></td>
-                        <td>Интеграция фич + GITFLOW.md</td>
-                    </tr>
-                    <tr>
-                        <td><strong>feature/2-metric-threads-data</strong></td>
-                        <td><span class="label">archived</span></td>
-                        <td>Все 4 справочные таблицы</td>
-                    </tr>
-                    <tr>
-                        <td><strong>release-1.0.0</strong></td>
-                        <td><span class="label">tagged</span></td>
-                        <td>CHANGELOG.md (тег: v1.0.0)</td>
-                    </tr>
-                </table>
-            </div>
-        </div>
+    <section>
+      <h2>Технологии и структура</h2>
+      <ul>
+        <li><code>index.html</code> — интерфейс приложения.</li>
+        <li><code>css/</code> — стили.</li>
+        <li><code>js/</code> — логика интерфейса, базы данных и калькулятора.</li>
+        <li><code>data/</code> — JSON-справочники.</li>
+        <li><code>tests/</code> — браузерные тесты.</li>
+        <li>GitHub Actions — публикация на GitHub Pages.</li>
+      </ul>
+    </section>
 
-        <div class="card">
-            <h2>🚀 GitFlow Workflow</h2>
+    <section>
+      <h2>Разработка</h2>
+      <p><code>main</code> — production; <code>develop</code> — интеграционная ветка. Работа ведётся по правилу: одна небольшая задача — одна Issue — одна рабочая ветка — один Pull Request. Рабочие PR направляются в <code>develop</code>.</p>
+    </section>
 
-            <div class="section">
-                <h3><span class="label feature">Новая фича</span></h3>
-                <div class="command">git checkout -b feature/N-название develop</div>
-                <div class="command">git commit -m "feat(#N): описание"</div>
-                <div class="command">git push -u origin feature/N-название</div>
-                <p style="margin-top: 10px; color: #666;">
-                    → Создайте PR на GitHub → Code Review → Merge в develop
-                </p>
-            </div>
+    <section>
+      <h2>Локальный запуск и тесты</h2>
+      <p>Запустите <code>run.bat</code> в Windows, <code>./run.sh</code> в Linux/macOS или выполните <code>python -m http.server 8000</code>. Затем откройте <code>http://localhost:8000/</code>.</p>
+      <ul>
+        <li><a href="tests/calculator.test.html">Тесты калькулятора</a></li>
+        <li><a href="tests/database.test.html">Тесты базы данных</a></li>
+      </ul>
+    </section>
 
-            <div class="section">
-                <h3><span class="label bugfix">Исправление ошибки</span></h3>
-                <div class="command">git checkout -b bugfix/название develop</div>
-                <div class="command">git commit -m "fix(#N): описание"</div>
-                <div class="command">git push -u origin bugfix/название</div>
-            </div>
+    <section>
+      <h2>Документация</h2>
+      <ul class="links">
+        <li><a href="README.md">README — описание и запуск</a></li>
+        <li><a href="GITFLOW.md">GITFLOW — процесс разработки</a></li>
+        <li><a href="docs/deployment/github-pages.md">Публикация на GitHub Pages</a></li>
+        <li><a href="CHANGELOG.md">История изменений</a></li>
+      </ul>
+    </section>
+  </main>
 
-            <div class="section">
-                <h3><span class="label release">Новый релиз</span></h3>
-                <div class="command">git checkout -b release-X.Y.Z develop</div>
-                <div class="command">git commit -m "chore(release): v1.1.0"</div>
-                <div class="command">git tag -a vX.Y.Z -m "Description"</div>
-                <div class="command">git push origin release-X.Y.Z vX.Y.Z</div>
-                <div class="command">git checkout main && git merge --no-ff release-X.Y.Z</div>
-                <div class="command">git checkout develop && git merge --no-ff release-X.Y.Z</div>
-            </div>
-
-            <div class="section">
-                <h3><span class="label hotfix">Срочное исправление production</span></h3>
-                <div class="command">git checkout -b hotfix/название main</div>
-                <div class="command">git commit -m "fix: описание"</div>
-                <div class="command">git tag -a vX.Y.Z-patch -m "Description"</div>
-                <div class="command">git checkout main && git merge --no-ff hotfix/название</div>
-                <div class="command">git checkout develop && git merge --no-ff hotfix/название</div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📦 Справочные таблицы (126+ резьб)</h2>
-
-            <div class="section">
-                <h3>✓ Метрические резьбы (ISO 68-1)</h3>
-                <p>30 размеров: M1 → M68, крупный и мелкий шаг</p>
-                <p><strong>Файл:</strong> <code>data/metric.json</code></p>
-            </div>
-
-            <div class="section">
-                <h3>✓ Британские дюймовые резьбы (BS 84/919)</h3>
-                <p>32 стандарта: BSW, BSF, BSP (газовая конусная)</p>
-                <p><strong>Файл:</strong> <code>data/british.json</code></p>
-            </div>
-
-            <div class="section">
-                <h3>✓ Американские дюймовые резьбы (ASME B1.1)</h3>
-                <p>40 стандартов: UNC, UNF, UNEF</p>
-                <p><strong>Файл:</strong> <code>data/american.json</code></p>
-            </div>
-
-            <div class="section">
-                <h3>✓ Конические резьбы и конусы (ISO 296 / DIN 228)</h3>
-                <p>24 стандарта: NPT, NPS, BSPT, MT0-MT6, Метр. 1:20</p>
-                <p><strong>Файл:</strong> <code>data/tapered.json</code></p>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>📋 Контрольный список</h2>
-            <ul class="checklist">
-                <li>PWA структура создана (index.html, manifest.json)</li>
-                <li>Service Worker для офлайн-работы</li>
-                <li>4 справочные таблицы (126+ резьб)</li>
-                <li>Калькулятор углов конусов (15+ тестов)</li>
-                <li>Адаптивный дизайн (тёмная тема)</li>
-                <li>GitFlow структура (main, develop, feature, release)</li>
-                <li>GITFLOW.md инструкция добавлена</li>
-                <li>Все коммиты синхронизированы с GitHub</li>
-                <li>Tag v1.0.0 создан и отправлен</li>
-                <li>Документация полная (5 MD файлов)</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2>📚 Документация</h2>
-            <ul class="checklist">
-                <li><strong>README.md</strong> — Полная документация и использование</li>
-                <li><strong>GITFLOW.md</strong> — GitFlow инструкция и примеры</li>
-                <li><strong>QUICKSTART.md</strong> — 5-минутное развёртывание</li>
-                <li><strong>GITHUB_SETUP.md</strong> — Настройка GitHub Pages</li>
-                <li><strong>PROGRESS.md</strong> — Детали реализации</li>
-                <li><strong>READY.md</strong> — Контрольный список проекта</li>
-                <li><strong>CHANGELOG.md</strong> — Релиз-ноты v1.0.0</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2>💡 Следующие шаги</h2>
-            <ul class="checklist">
-                <li>Запустить тесты: открыть <code>tests/calculator.test.html</code></li>
-                <li>Проверить на мобильном: <code>npm start → localhost:8000</code></li>
-                <li>Создать issue #6 для расширения функционала</li>
-                <li>Написать unit-тесты для db.js и ui.js</li>
-                <li>Настроить GitHub Pages в Settings (если не сделано)</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2>🎁 Новое в этом коммите</h2>
-            <div class="section">
-                <p>✨ <strong>GITFLOW.md</strong> — 332 строки с полной инструкцией:</p>
-                <ul class="checklist">
-                    <li>Описание всех веток (main, develop, feature, release, hotfix)</li>
-                    <li>Пошаговые примеры создания фич и их мержа</li>
-                    <li>Соглашение о коммитах (Conventional Commits)</li>
-                    <li>25+ примеров команд Git</li>
-                    <li>Лучшие практики и анти-паттерны</li>
-                    <li>Таблица состояния v1.0.0</li>
-                </ul>
-            </div>
-        </div>
-
-        <footer>
-            <p>🎉 Справочник Токаря — PWA приложение для работы на токарных станках</p>
-            <p>📍 GitHub: https://github.com/wastegate711/TurnerTools</p>
-            <p>📌 Версия: v1.0.0 | Дата: 24 декабря 2026</p>
-            <p style="margin-top: 20px; opacity: 0.8;">Created with ❤️ using Pure HTML/CSS/JavaScript</p>
-        </footer>
-    </div>
+  <footer class="muted">
+    <p><a href="https://github.com/wastegate711/TurnerTools">Исходный код на GitHub</a></p>
+    <p>Сводка описывает текущее устройство проекта и не является отчётом о прохождении тестов в конкретной сборке.</p>
+  </footer>
 </body>
 </html>
