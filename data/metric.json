@@ -179,5 +179,104 @@
     "middia": 29.675,
     "depth": 1.4434,
     "drillbit": 26.5
+  },
+  {
+    "diameter": "M33",
+    "pitch": 3.5,
+    "fine": 2.0,
+    "coredia": 29.212,
+    "middia": 32.675,
+    "depth": 1.4434,
+    "drillbit": 29.5
+  },
+  {
+    "diameter": "M36",
+    "pitch": 4.0,
+    "fine": 3.0,
+    "coredia": 31.671,
+    "middia": 35.675,
+    "depth": 1.6497,
+    "drillbit": 32.0
+  },
+  {
+    "diameter": "M39",
+    "pitch": 4.0,
+    "fine": 3.0,
+    "coredia": 34.671,
+    "middia": 38.675,
+    "depth": 1.6497,
+    "drillbit": 35.0
+  },
+  {
+    "diameter": "M42",
+    "pitch": 4.5,
+    "fine": 3.0,
+    "coredia": 36.670,
+    "middia": 42.000,
+    "depth": 1.8559,
+    "drillbit": 37.5
+  },
+  {
+    "diameter": "M45",
+    "pitch": 4.5,
+    "fine": 3.0,
+    "coredia": 39.670,
+    "middia": 45.000,
+    "depth": 1.8559,
+    "drillbit": 40.5
+  },
+  {
+    "diameter": "M48",
+    "pitch": 5.0,
+    "fine": 3.0,
+    "coredia": 42.587,
+    "middia": 48.000,
+    "depth": 2.0620,
+    "drillbit": 43.0
+  },
+  {
+    "diameter": "M52",
+    "pitch": 5.0,
+    "fine": 3.0,
+    "coredia": 46.587,
+    "middia": 52.000,
+    "depth": 2.0620,
+    "drillbit": 47.0
+  },
+  {
+    "diameter": "M56",
+    "pitch": 5.5,
+    "fine": 4.0,
+    "coredia": 50.046,
+    "middia": 56.000,
+    "depth": 2.2682,
+    "drillbit": 50.5
+  },
+  {
+    "diameter": "M60",
+    "pitch": 5.5,
+    "fine": 4.0,
+    "coredia": 54.046,
+    "middia": 60.000,
+    "depth": 2.2682,
+    "drillbit": 54.5
+  },
+  {
+    "diameter": "M64",
+    "pitch": 6.0,
+    "fine": 4.0,
+    "coredia": 57.505,
+    "middia": 64.000,
+    "depth": 2.4744,
+    "drillbit": 58.0
+  },
+  {
+    "diameter": "M68",
+    "pitch": 6.0,
+    "fine": 4.0,
+    "coredia": 61.505,
+    "middia": 68.000,
+    "depth": 2.4744,
+    "drillbit": 62.0
   }
 ]

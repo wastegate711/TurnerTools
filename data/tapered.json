@@ -1,0 +1,228 @@
+[
+  {
+    "name": "NPT 1/8",
+    "type": "NPT",
+    "designation": "1/8\" NPT",
+    "profileAngle": 60,
+    "taper": "1:16",
+    "pitch": 1.814,
+    "threads": 27,
+    "note": "National Pipe Tapered, конус 1:16"
+  },
+  {
+    "name": "NPT 1/4",
+    "type": "NPT",
+    "designation": "1/4\" NPT",
+    "profileAngle": 60,
+    "taper": "1:16",
+    "pitch": 1.814,
+    "threads": 18
+  },
+  {
+    "name": "NPT 3/8",
+    "type": "NPT",
+    "designation": "3/8\" NPT",
+    "profileAngle": 60,
+    "taper": "1:16",
+    "pitch": 1.814,
+    "threads": 18
+  },
+  {
+    "name": "NPT 1/2",
+    "type": "NPT",
+    "designation": "1/2\" NPT",
+    "profileAngle": 60,
+    "taper": "1:16",
+    "pitch": 2.117,
+    "threads": 14
+  },
+  {
+    "name": "NPT 3/4",
+    "type": "NPT",
+    "designation": "3/4\" NPT",
+    "profileAngle": 60,
+    "taper": "1:16",
+    "pitch": 2.117,
+    "threads": 14
+  },
+  {
+    "name": "NPT 1",
+    "type": "NPT",
+    "designation": "1\" NPT",
+    "profileAngle": 60,
+    "taper": "1:16",
+    "pitch": 2.540,
+    "threads": 11.5
+  },
+  {
+    "name": "NPS 1/8",
+    "type": "NPS",
+    "designation": "1/8\" NPS",
+    "profileAngle": 60,
+    "taper": "1:16",
+    "pitch": 1.814,
+    "threads": 27,
+    "note": "National Pipe Straight (прямая)"
+  },
+  {
+    "name": "NPS 1/4",
+    "type": "NPS",
+    "designation": "1/4\" NPS",
+    "profileAngle": 60,
+    "taper": "0 (прямая)",
+    "pitch": 1.814,
+    "threads": 18
+  },
+  {
+    "name": "BSPT 1/8",
+    "type": "BSPT",
+    "designation": "1/8\" BSPT",
+    "profileAngle": 55,
+    "taper": "1:16",
+    "pitch": 1.814,
+    "threads": 28,
+    "note": "British Standard Pipe Tapered, конус 1:16"
+  },
+  {
+    "name": "BSPT 1/4",
+    "type": "BSPT",
+    "designation": "1/4\" BSPT",
+    "profileAngle": 55,
+    "taper": "1:16",
+    "pitch": 1.814,
+    "threads": 19
+  },
+  {
+    "name": "BSPT 3/8",
+    "type": "BSPT",
+    "designation": "3/8\" BSPT",
+    "profileAngle": 55,
+    "taper": "1:16",
+    "pitch": 1.814,
+    "threads": 19
+  },
+  {
+    "name": "BSPT 1/2",
+    "type": "BSPT",
+    "designation": "1/2\" BSPT",
+    "profileAngle": 55,
+    "taper": "1:16",
+    "pitch": 2.117,
+    "threads": 14
+  },
+  {
+    "name": "BSPT 3/4",
+    "type": "BSPT",
+    "designation": "3/4\" BSPT",
+    "profileAngle": 55,
+    "taper": "1:16",
+    "pitch": 2.117,
+    "threads": 14
+  },
+  {
+    "name": "BSPT 1",
+    "type": "BSPT",
+    "designation": "1\" BSPT",
+    "profileAngle": 55,
+    "taper": "1:16",
+    "pitch": 2.540,
+    "threads": 11
+  },
+  {
+    "name": "MT0 (Morse)",
+    "type": "Morse",
+    "designation": "MT0",
+    "taper": "1:19.212",
+    "angle": "1.4305 degrees",
+    "bigEnd": 9.045,
+    "smallEnd": 7.938,
+    "length": 44.45,
+    "note": "Morse Taper №0, сверлильные станки"
+  },
+  {
+    "name": "MT1 (Morse)",
+    "type": "Morse",
+    "designation": "MT1",
+    "taper": "1:20.047",
+    "angle": "1.4305 degrees",
+    "bigEnd": 12.065,
+    "smallEnd": 10.287,
+    "length": 53.975
+  },
+  {
+    "name": "MT2 (Morse)",
+    "type": "Morse",
+    "designation": "MT2",
+    "taper": "1:20.047",
+    "angle": "1.4305 degrees",
+    "bigEnd": 17.780,
+    "smallEnd": 14.864,
+    "length": 63.500
+  },
+  {
+    "name": "MT3 (Morse)",
+    "type": "Morse",
+    "designation": "MT3",
+    "taper": "1:19.922",
+    "angle": "1.4305 degrees",
+    "bigEnd": 23.876,
+    "smallEnd": 20.638,
+    "length": 80.645
+  },
+  {
+    "name": "MT4 (Morse)",
+    "type": "Morse",
+    "designation": "MT4",
+    "taper": "1:20.047",
+    "angle": "1.4305 degrees",
+    "bigEnd": 31.267,
+    "smallEnd": 27.783,
+    "length": 101.600
+  },
+  {
+    "name": "MT5 (Morse)",
+    "type": "Morse",
+    "designation": "MT5",
+    "taper": "1:20.047",
+    "angle": "1.4305 degrees",
+    "bigEnd": 44.450,
+    "smallEnd": 39.624,
+    "length": 127.000
+  },
+  {
+    "name": "MT6 (Morse)",
+    "type": "Morse",
+    "designation": "MT6",
+    "taper": "1:19.922",
+    "angle": "1.4305 degrees",
+    "bigEnd": 63.348,
+    "smallEnd": 56.388,
+    "length": 177.800
+  },
+  {
+    "name": "Метр. конус 1:20",
+    "type": "Metric",
+    "designation": "Metric 1:20",
+    "taper": "1:20",
+    "angle": "0.0500 degrees",
+    "pitch": 1.0,
+    "note": "Метрический конус, ISO 296"
+  },
+  {
+    "name": "Метр. конус 1:50",
+    "type": "Metric",
+    "designation": "Metric 1:50",
+    "taper": "1:50",
+    "angle": "0.0200 degrees",
+    "pitch": 1.0,
+    "note": "Шпиндельные конусы"
+  },
+  {
+    "name": "Konrad Конус",
+    "type": "Konrad",
+    "designation": "Konrad/ISO 2374",
+    "taper": "1:8",
+    "angle": "3.5760 degrees",
+    "note": "Инструментальный конус, станки"
+  }
+]
