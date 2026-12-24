@@ -1,0 +1,229 @@
+[
+  {
+    "designation": "1/16\" BSW",
+    "tpi": 24,
+    "pitch": 1.058,
+    "diameter": 1.588,
+    "depth": 0.46,
+    "note": "Whitworth, очень мелкие резьбы"
+  },
+  {
+    "designation": "3/32\" BSW",
+    "tpi": 24,
+    "pitch": 1.058,
+    "diameter": 2.381,
+    "depth": 0.46
+  },
+  {
+    "designation": "1/8\" BSW",
+    "tpi": 20,
+    "pitch": 1.270,
+    "diameter": 3.175,
+    "depth": 0.56
+  },
+  {
+    "designation": "5/32\" BSW",
+    "tpi": 20,
+    "pitch": 1.270,
+    "diameter": 3.969,
+    "depth": 0.56
+  },
+  {
+    "designation": "3/16\" BSW",
+    "tpi": 16,
+    "pitch": 1.588,
+    "diameter": 4.762,
+    "depth": 0.71
+  },
+  {
+    "designation": "7/32\" BSW",
+    "tpi": 16,
+    "pitch": 1.588,
+    "diameter": 5.556,
+    "depth": 0.71
+  },
+  {
+    "designation": "1/4\" BSW",
+    "tpi": 20,
+    "pitch": 1.270,
+    "diameter": 6.350,
+    "depth": 0.56
+  },
+  {
+    "designation": "5/16\" BSW",
+    "tpi": 18,
+    "pitch": 1.411,
+    "diameter": 7.938,
+    "depth": 0.61
+  },
+  {
+    "designation": "3/8\" BSW",
+    "tpi": 16,
+    "pitch": 1.588,
+    "diameter": 9.525,
+    "depth": 0.71
+  },
+  {
+    "designation": "7/16\" BSW",
+    "tpi": 14,
+    "pitch": 1.814,
+    "diameter": 11.113,
+    "depth": 0.81
+  },
+  {
+    "designation": "1/2\" BSW",
+    "tpi": 12,
+    "pitch": 2.117,
+    "diameter": 12.700,
+    "depth": 0.94
+  },
+  {
+    "designation": "9/16\" BSW",
+    "tpi": 12,
+    "pitch": 2.117,
+    "diameter": 14.288,
+    "depth": 0.94
+  },
+  {
+    "designation": "5/8\" BSW",
+    "tpi": 11,
+    "pitch": 2.309,
+    "diameter": 15.875,
+    "depth": 1.02
+  },
+  {
+    "designation": "3/4\" BSW",
+    "tpi": 10,
+    "pitch": 2.540,
+    "diameter": 19.050,
+    "depth": 1.12
+  },
+  {
+    "designation": "7/8\" BSW",
+    "tpi": 9,
+    "pitch": 2.822,
+    "diameter": 22.225,
+    "depth": 1.24
+  },
+  {
+    "designation": "1\" BSW",
+    "tpi": 8,
+    "pitch": 3.175,
+    "diameter": 25.400,
+    "depth": 1.40
+  },
+  {
+    "designation": "1/4\" BSF",
+    "tpi": 26,
+    "pitch": 0.977,
+    "diameter": 6.350,
+    "depth": 0.46,
+    "note": "Whitworth Fine, мелкий шаг"
+  },
+  {
+    "designation": "5/16\" BSF",
+    "tpi": 22,
+    "pitch": 1.154,
+    "diameter": 7.938,
+    "depth": 0.56
+  },
+  {
+    "designation": "3/8\" BSF",
+    "tpi": 20,
+    "pitch": 1.270,
+    "diameter": 9.525,
+    "depth": 0.61
+  },
+  {
+    "designation": "7/16\" BSF",
+    "tpi": 18,
+    "pitch": 1.411,
+    "diameter": 11.113,
+    "depth": 0.68
+  },
+  {
+    "designation": "1/2\" BSF",
+    "tpi": 16,
+    "pitch": 1.588,
+    "diameter": 12.700,
+    "depth": 0.76
+  },
+  {
+    "designation": "9/16\" BSF",
+    "tpi": 16,
+    "pitch": 1.588,
+    "diameter": 14.288,
+    "depth": 0.76
+  },
+  {
+    "designation": "5/8\" BSF",
+    "tpi": 14,
+    "pitch": 1.814,
+    "diameter": 15.875,
+    "depth": 0.84
+  },
+  {
+    "designation": "3/4\" BSF",
+    "tpi": 12,
+    "pitch": 2.117,
+    "diameter": 19.050,
+    "depth": 0.97
+  },
+  {
+    "designation": "7/8\" BSF",
+    "tpi": 11,
+    "pitch": 2.309,
+    "diameter": 22.225,
+    "depth": 1.05
+  },
+  {
+    "designation": "1\" BSF",
+    "tpi": 10,
+    "pitch": 2.540,
+    "diameter": 25.400,
+    "depth": 1.14
+  },
+  {
+    "designation": "1/8\" BSP",
+    "tpi": 28,
+    "pitch": 0.907,
+    "diameter": 3.175,
+    "depth": 0.41,
+    "note": "Pipe (трубная), конус 1:16"
+  },
+  {
+    "designation": "1/4\" BSP",
+    "tpi": 19,
+    "pitch": 1.337,
+    "diameter": 6.350,
+    "depth": 0.59
+  },
+  {
+    "designation": "3/8\" BSP",
+    "tpi": 19,
+    "pitch": 1.337,
+    "diameter": 9.525,
+    "depth": 0.59
+  },
+  {
+    "designation": "1/2\" BSP",
+    "tpi": 14,
+    "pitch": 1.814,
+    "diameter": 12.700,
+    "depth": 0.80
+  },
+  {
+    "designation": "3/4\" BSP",
+    "tpi": 14,
+    "pitch": 1.814,
+    "diameter": 19.050,
+    "depth": 0.80
+  },
+  {
+    "designation": "1\" BSP",
+    "tpi": 11,
+    "pitch": 2.309,
+    "diameter": 25.400,
+    "depth": 1.02
+  }
+]
