@@ -51,12 +51,15 @@ python -m http.server 8000
 
 ## Тестирование
 
-Автономная страница тестов калькулятора находится в
-`tests/calculator.test.html`.
+Браузерные тесты находятся в каталоге `tests/`:
 
-Запустите локальный сервер и откройте:
+- `tests/calculator.test.html` — проверки расчётов калькулятора.
+- `tests/database.test.html` — загрузка JSON-таблиц, резервные данные и поиск.
 
-http://localhost:8000/tests/calculator.test.html
+Запустите локальный сервер и откройте нужную страницу, например:
+
+- http://localhost:8000/tests/calculator.test.html
+- http://localhost:8000/tests/database.test.html
 
 Результаты тестов отображаются непосредственно на странице.
 
