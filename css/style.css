@@ -1,0 +1,545 @@
+/* ====================================
+   СПРАВОЧНИК ТОКАРЯ - ОСНОВНЫЕ СТИЛИ
+   ==================================== */
+
+:root {
+    /* Цветовая схема (тёмная тема) */
+    --color-bg: #1a1a1a;
+    --color-surface: #2d2d2d;
+    --color-surface-light: #3a3a3a;
+    --color-text: #e0e0e0;
+    --color-text-secondary: #b0b0b0;
+    --color-primary: #00d4ff;
+    --color-primary-dark: #0099cc;
+    --color-accent: #ff6b35;
+    --color-success: #4ade80;
+    --color-warning: #facc15;
+    --color-border: #404040;
+
+    /* Типография */
+    --font-size-base: 16px;
+    --font-size-sm: 14px;
+    --font-size-lg: 18px;
+    --font-size-xl: 24px;
+    --font-weight-normal: 400;
+    --font-weight-bold: 700;
+
+    /* Отступы */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Границы и радиусы */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Safe area для iPhone */
+    --safe-top: max(env(safe-area-inset-top), 10px);
+    --safe-bottom: max(env(safe-area-inset-bottom), 10px);
+    --safe-left: max(env(safe-area-inset-left), 10px);
+    --safe-right: max(env(safe-area-inset-right), 10px);
+}
+
+/* ====================================
+   БАЗОВЫЕ ЭЛЕМЕНТЫ
+   ==================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -webkit-touch-callout: none;
+}
+
+/* ====================================
+   HEADER
+   ==================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--safe-top) var(--safe-left) var(--spacing-md) var(--safe-right);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.header__title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--spacing-md);
+    color: var(--color-primary);
+}
+
+.header__controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.header__search {
+    flex: 1;
+    background-color: var(--color-surface-light);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    min-height: 44px;
+}
+
+.header__search::placeholder {
+    color: var(--color-text-secondary);
+}
+
+.header__btn {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    border: none;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    transition: background-color 0.2s ease;
+}
+
+.header__btn:active {
+    background-color: var(--color-primary-dark);
+}
+
+/* ====================================
+   ТАБУЛЯЦИЯ
+   ==================================== */
+
+.tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--safe-left);
+    padding-right: var(--safe-right);
+    overflow-x: auto;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tabs::-webkit-scrollbar {
+    height: 4px;
+}
+
+.tabs::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 2px;
+}
+
+.tabs__btn {
+    flex-shrink: 0;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.tabs__btn:active,
+.tabs__btn--active {
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+}
+
+/* ====================================
+   ОСНОВНОЕ СОДЕРЖИМОЕ
+   ==================================== */
+
+.main {
+    padding: var(--spacing-lg) var(--safe-left);
+    padding-right: var(--safe-right);
+    padding-bottom: calc(var(--safe-bottom) + var(--spacing-lg));
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content--active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tab-content h2 {
+    font-size: var(--font-size-lg);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: var(--spacing-sm);
+}
+
+/* ====================================
+   ТАБЛИЦЫ
+   ==================================== */
+
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.table thead {
+    background-color: var(--color-surface-light);
+    position: sticky;
+    top: 0;
+}
+
+.table th {
+    padding: var(--spacing-md);
+    text-align: left;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.table td {
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.table tbody tr:hover {
+    background-color: var(--color-surface-light);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Монотайп для цифр */
+.table-mono {
+    font-family: 'Courier New', Courier, monospace;
+    text-align: right;
+}
+
+/* ====================================
+   ФОРМЫ И ИНПУТЫ
+   ==================================== */
+
+.input-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.input {
+    width: 100%;
+    padding: var(--spacing-md);
+    background-color: var(--color-surface-light);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    min-height: 44px;
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+/* ====================================
+   КНОПКИ
+   ==================================== */
+
+.btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    width: 100%;
+}
+
+.btn--primary:active {
+    background-color: var(--color-primary-dark);
+    transform: scale(0.98);
+}
+
+.btn--secondary {
+    background-color: var(--color-surface-light);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+}
+
+.btn--secondary:active {
+    background-color: var(--color-surface);
+}
+
+/* ====================================
+   КАЛЬКУЛЯТОР
+   ==================================== */
+
+.calculator {
+    display: grid;
+    gap: var(--spacing-lg);
+}
+
+.calculator__section {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+}
+
+.calculator__section h3 {
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.calculator__info {
+    background-color: var(--color-surface-light);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-md);
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.calculator__results {
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background-color: var(--color-surface-light);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--color-success);
+}
+
+.calculator__result-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-base);
+}
+
+.calculator__result-item:last-child {
+    margin-bottom: 0;
+}
+
+.calculator__result-label {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+}
+
+.calculator__result-value {
+    font-family: 'Courier New', Courier, monospace;
+    color: var(--color-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+/* ====================================
+   СЕТКА КОНУСНОСТЕЙ
+   ==================================== */
+
+.tapers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.taper-card {
+    background-color: var(--color-surface-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.taper-card:active {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    border-color: var(--color-primary);
+}
+
+.taper-card__title {
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.taper-card:active .taper-card__title {
+    color: var(--color-bg);
+}
+
+.taper-card__value {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.taper-card:active .taper-card__value {
+    color: var(--color-bg);
+}
+
+/* ====================================
+   FOOTER
+   ==================================== */
+
+.footer {
+    background-color: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: var(--spacing-lg) var(--safe-left);
+    padding-right: var(--safe-right);
+    padding-bottom: calc(var(--safe-bottom) + var(--spacing-lg));
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.footer p {
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer__link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: var(--font-weight-bold);
+}
+
+.footer__link:active {
+    color: var(--color-primary-dark);
+}
+
+/* ====================================
+   АДАПТИВНОСТЬ
+   ==================================== */
+
+/* iPhone 12 (390 × 844) */
+@media (max-width: 414px) {
+    :root {
+        --font-size-base: 15px;
+        --font-size-sm: 13px;
+        --spacing-md: 12px;
+        --spacing-lg: 16px;
+    }
+
+    .table {
+        font-size: 12px;
+    }
+
+    .table th,
+    .table td {
+        padding: var(--spacing-sm);
+    }
+
+    .tabs {
+        padding: var(--spacing-sm) var(--safe-left);
+    }
+
+    .tabs__btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .tapers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Планшеты и большие экраны */
+@media (min-width: 768px) {
+    .main {
+        padding: var(--spacing-xl) auto;
+    }
+
+    .tapers-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ====================================
+   УТИЛИТЫ ДОСТУПНОСТИ
+   ==================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Высокий контраст */
+@media (prefers-contrast: more) {
+    :root {
+        --color-border: #666;
+    }
+
+    .table th {
+        text-decoration: underline;
+    }
+}

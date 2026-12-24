@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+*.log
+*.swp
+.env
+.env.local
+*.bak
+~*
+dist/
+build/
+.vscode/settings.json
+.idea/
+*.iml
+*.lock
