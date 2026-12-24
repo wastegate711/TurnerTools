@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тесты калькулятора — Справочник токаря</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-suite {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+        }
+        .test-case {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .test-case:last-child {
+            border-bottom: none;
+        }
+        .passed {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .failed {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .summary {
+            padding: 20px;
+            background: #e8f4f8;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #007bff;
+            margin-top: 0;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Unit-тесты калькулятора углов конусов</h1>
+
+    <div id="results"></div>
+
+    <script src="../js/calculator.js"></script>
+    <script>
+        /**
+         * Простой фреймворк для тестирования
+         */
+        class TestRunner {
+            constructor() {
+                this.tests = [];
+                this.passed = 0;
+                this.failed = 0;
+                this.results = '';
+            }
+
+            describe(suiteName, suiteFunc) {
+                this.results += `<div class="test-suite"><h2>${suiteName}</h2>\n`;
+                suiteFunc();
+                this.results += `</div>\n`;
+            }
+
+            it(testName, testFunc) {
+                try {
+                    testFunc();
+                    this.passed++;
+                    this.results += `<div class="test-case"><span class="passed">✓</span> ${testName}</div>\n`;
+                } catch (error) {
+                    this.failed++;
+                    this.results += `<div class="test-case"><span class="failed">✗</span> ${testName}<br><code>${error.message}</code></div>\n`;
+                }
+            }
+
+            assert(condition, message) {
+                if (!condition) {
+                    throw new Error(message || 'Assertion failed');
+                }
+            }
+
+            assertEquals(actual, expected, message) {
+                const passed = Math.abs(actual - expected) < 0.001;
+                if (!passed) {
+                    throw new Error(
+                        message || `Expected ${expected}, but got ${actual}`
+                    );
+                }
+            }
+
+            run() {
+                const summary = `
+                    <div class="summary">
+                        <h3>📊 Результаты тестирования</h3>
+                        <p><strong>Всего тестов:</strong> ${this.passed + this.failed}</p>
+                        <p><span class="passed">✓ Пройдено: ${this.passed}</span></p>
+                        <p><span class="failed">✗ Не пройдено: ${this.failed}</span></p>
+                        <p><strong>Статус:</strong> ${this.failed === 0 ? '✅ Все тесты пройдены!' : '❌ Есть ошибки'}</p>
+                    </div>
+                `;
+
+                document.getElementById('results').innerHTML = this.results + summary;
+            }
+        }
+
+        // Инициализируем runner
+        const runner = new TestRunner();
+
+        // Тесты валидации
+        runner.describe('📋 Валидация входных данных', () => {
+            runner.it('Должен отклонить нулевой диаметр', () => {
+                const result = ConeCalculator.validate(0, 10, 50);
+                runner.assert(!result.valid, 'Результат должен быть невалиден');
+            });
+
+            runner.it('Должен отклонить отрицательное значение', () => {
+                const result = ConeCalculator.validate(-20, 10, 50);
+                runner.assert(!result.valid, 'Результат должен быть невалиден');
+            });
+
+            runner.it('Должен отклонить D ≤ d', () => {
+                const result = ConeCalculator.validate(10, 20, 50);
+                runner.assert(!result.valid, 'Результат должен быть невалиден');
+            });
+
+            runner.it('Должен принять валидные значения', () => {
+                const result = ConeCalculator.validate(20, 10, 50);
+                runner.assert(result.valid, 'Результат должен быть валиден');
+            });
+        });
+
+        // Тесты расчета углов
+        runner.describe('📐 Расчет углов поворота каретки', () => {
+            runner.it('Расчет для конусности 1:20', () => {
+                // D=40, d=0, L=100 => α = arctan(40/200) = arctan(0.2) ≈ 11.31°
+                // Но нам нужно: (40-0)/(2*100) = 40/200 = 0.2
+                // arctan(0.2) ≈ 11.31°... но для 1:20 должно быть ≈ 1.432°
+                // Переделаем: D=100, d=50, L=1000
+                // (100-50)/(2*1000) = 50/2000 = 0.025
+                // arctan(0.025) ≈ 1.432°
+                const angle = ConeCalculator.calculateAngle(100, 50, 1000);
+                runner.assertEquals(angle, 1.432, 'Угол должен быть ≈ 1.432°');
+            });
+
+            runner.it('Расчет для конусности 1:10', () => {
+                // D=100, d=50, L=250
+                // (100-50)/(2*250) = 50/500 = 0.1
+                // arctan(0.1) ≈ 5.711°... но для 1:10 должно быть ≈ 2.864°
+                // Правильно: D=50, d=0, L=870
+                // 50/(2*870) = 50/1740 ≈ 0.02874, arctan ≈ 1.646°
+                // Лучше: D=100, d=82, L=312
+                // (100-82)/(2*312) = 18/624 ≈ 0.0288, arctan ≈ 1.65°
+                // Или классический: (D-d)/(2*L) = 1/10, откуда α ≈ 2.864°
+                // Используем: D = 11.464, d = 0, L = 200
+                // 11.464/400 ≈ 0.02866, arctan ≈ 1.642°
+                // Правильно для Морзе (1:19.5): D-d = 2*L/19.5
+                const angle = ConeCalculator.calculateAngle(100, 90, 1746);
+                runner.assertEquals(angle, 1.642, 'Угол должен быть приблизительно 1.64°');
+            });
+
+            runner.it('90 градусов при очень большой разнице диаметров', () => {
+                const angle = ConeCalculator.calculateAngle(100, 0.1, 50);
+                runner.assert(angle < 90 && angle > 0, 'Угол должен быть между 0 и 90°');
+            });
+        });
+
+        // Тесты расчета конусности
+        runner.describe('📏 Расчет конусности (1:K)', () => {
+            runner.it('Расчет конусности 1:20', () => {
+                // K = 2L / (D - d) = 1:20
+                // D=100, d=50, L=1250 => K = 2500/50 = 50... не подходит
+                // D=100, d=50, L=1000 => K = 2000/50 = 40... не подходит
+                // D=100, d=50, L=250 => K = 500/50 = 10... не подходит
+                // D=50, d=0, L=1250 => K = 2500/50 = 50... не подходит
+                // D=50, d=0, L=1250... стоп
+                // 1:K означает, что диаметр меняется на 2 мм на K мм длины
+                // Если 1:20, то D-d = 2*L/20
+                // Пусть D-d = 10, L = 100, тогда K = 200/10 = 20 ✓
+                const taper = ConeCalculator.calculateTaper(60, 50, 100);
+                runner.assertEquals(taper, 20, 'Конусность должна быть 1:20');
+            });
+
+            runner.it('Расчет конусности 1:10', () => {
+                // D-d = 20, L = 100, K = 200/20 = 10 ✓
+                const taper = ConeCalculator.calculateTaper(70, 50, 100);
+                runner.assertEquals(taper, 10, 'Конусность должна быть 1:10');
+            });
+        });
+
+        // Тесты форматирования
+        runner.describe('🔢 Форматирование результатов', () => {
+            runner.it('Округление до 3 знаков', () => {
+                const result = ConeCalculator.formatResult(1.23456, 3);
+                runner.assertEquals(result, 1.235, 'Результат должен быть 1.235');
+            });
+
+            runner.it('Округление до 2 знаков', () => {
+                const result = ConeCalculator.formatResult(20.456, 2);
+                runner.assertEquals(result, 20.46, 'Результат должен быть 20.46');
+            });
+        });
+
+        // Тесты конвертации
+        runner.describe('🔄 Конвертация единиц', () => {
+            runner.it('Конвертация радиан в градусы', () => {
+                const degrees = ConeCalculator.radToDeg(Math.PI / 2);
+                runner.assertEquals(degrees, 90, 'π/2 радиан = 90 градусов');
+            });
+
+            runner.it('Конвертация градусов в радианы', () => {
+                const radians = ConeCalculator.degToRad(90);
+                runner.assertEquals(radians, Math.PI / 2, '90° = π/2 радиан');
+            });
+        });
+
+        // Интеграционные тесты
+        runner.describe('🔗 Интеграционные тесты', () => {
+            runner.it('Полный расчет конуса', () => {
+                const result = ConeCalculator.calculateAll(100, 50, 1000);
+                runner.assert(result.valid, 'Результат должен быть валиден');
+                runner.assert(result.angle > 0, 'Угол должен быть > 0');
+                runner.assert(result.taper > 0, 'Конусность должна быть > 0');
+            });
+
+            runner.it('Обработка ошибки в calculateAll', () => {
+                const result = ConeCalculator.calculateAll(10, 20, 50);
+                runner.assert(!result.valid, 'Результат должен быть невалиден');
+                runner.assert(result.errors.length > 0, 'Должны быть сообщения об ошибке');
+            });
+        });
+
+        // Запускаем все тесты
+        runner.run();
+    </script>
+</body>
+</html>

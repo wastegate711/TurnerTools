@@ -1,0 +1,183 @@
+[
+  {
+    "diameter": "M1",
+    "pitch": 0.25,
+    "fine": "-",
+    "coredia": 0.729,
+    "middia": 0.8637,
+    "depth": 0.1083,
+    "drillbit": 0.75,
+    "note": "Минимальный стандартный размер"
+  },
+  {
+    "diameter": "M1.2",
+    "pitch": 0.25,
+    "fine": "-",
+    "coredia": 0.929,
+    "middia": 1.0637,
+    "depth": 0.1083,
+    "drillbit": 0.95
+  },
+  {
+    "diameter": "M1.6",
+    "pitch": 0.35,
+    "fine": "-",
+    "coredia": 1.205,
+    "middia": 1.3817,
+    "depth": 0.1443,
+    "drillbit": 1.25
+  },
+  {
+    "diameter": "M2",
+    "pitch": 0.4,
+    "fine": "-",
+    "coredia": 1.509,
+    "middia": 1.7094,
+    "depth": 0.1651,
+    "drillbit": 1.6
+  },
+  {
+    "diameter": "M2.5",
+    "pitch": 0.45,
+    "fine": "-",
+    "coredia": 1.838,
+    "middia": 2.1588,
+    "depth": 0.1859,
+    "drillbit": 2.05
+  },
+  {
+    "diameter": "M3",
+    "pitch": 0.5,
+    "fine": "-",
+    "coredia": 2.387,
+    "middia": 2.675,
+    "depth": 0.2061,
+    "drillbit": 2.5
+  },
+  {
+    "diameter": "M4",
+    "pitch": 0.7,
+    "fine": 0.5,
+    "coredia": 3.141,
+    "middia": 3.725,
+    "depth": 0.2887,
+    "drillbit": 3.3
+  },
+  {
+    "diameter": "M5",
+    "pitch": 0.8,
+    "fine": 0.5,
+    "coredia": 4.019,
+    "middia": 4.675,
+    "depth": 0.3299,
+    "drillbit": 4.2
+  },
+  {
+    "diameter": "M6",
+    "pitch": 1.0,
+    "fine": 0.75,
+    "coredia": 4.917,
+    "middia": 5.675,
+    "depth": 0.4125,
+    "drillbit": 5.0
+  },
+  {
+    "diameter": "M8",
+    "pitch": 1.25,
+    "fine": 1.0,
+    "coredia": 6.647,
+    "middia": 7.675,
+    "depth": 0.5156,
+    "drillbit": 6.8
+  },
+  {
+    "diameter": "M10",
+    "pitch": 1.5,
+    "fine": 1.25,
+    "coredia": 8.376,
+    "middia": 9.675,
+    "depth": 0.6186,
+    "drillbit": 8.5
+  },
+  {
+    "diameter": "M12",
+    "pitch": 1.75,
+    "fine": 1.25,
+    "coredia": 10.106,
+    "middia": 11.675,
+    "depth": 0.7217,
+    "drillbit": 10.2
+  },
+  {
+    "diameter": "M14",
+    "pitch": 2.0,
+    "fine": 1.5,
+    "coredia": 11.835,
+    "middia": 13.675,
+    "depth": 0.8247,
+    "drillbit": 12.0
+  },
+  {
+    "diameter": "M16",
+    "pitch": 2.0,
+    "fine": 1.5,
+    "coredia": 13.835,
+    "middia": 15.675,
+    "depth": 0.8247,
+    "drillbit": 14.0
+  },
+  {
+    "diameter": "M18",
+    "pitch": 2.5,
+    "fine": 1.5,
+    "coredia": 15.294,
+    "middia": 17.675,
+    "depth": 1.0309,
+    "drillbit": 15.5
+  },
+  {
+    "diameter": "M20",
+    "pitch": 2.5,
+    "fine": 1.5,
+    "coredia": 17.294,
+    "middia": 19.675,
+    "depth": 1.0309,
+    "drillbit": 17.5
+  },
+  {
+    "diameter": "M22",
+    "pitch": 2.5,
+    "fine": 1.5,
+    "coredia": 19.294,
+    "middia": 21.675,
+    "depth": 1.0309,
+    "drillbit": 19.5
+  },
+  {
+    "diameter": "M24",
+    "pitch": 3.0,
+    "fine": 2.0,
+    "coredia": 20.753,
+    "middia": 23.675,
+    "depth": 1.2372,
+    "drillbit": 21.0
+  },
+  {
+    "diameter": "M27",
+    "pitch": 3.0,
+    "fine": 2.0,
+    "coredia": 23.753,
+    "middia": 26.675,
+    "depth": 1.2372,
+    "drillbit": 24.0
+  },
+  {
+    "diameter": "M30",
+    "pitch": 3.5,
+    "fine": 2.0,
+    "coredia": 26.212,
+    "middia": 29.675,
+    "depth": 1.4434,
+    "drillbit": 26.5
+  }
+]
